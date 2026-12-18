@@ -2,49 +2,57 @@
 
 Windows-Anwendung für lokale IP-Kameras auf bis zu drei Bildschirmen mit frei belegbaren Rastern und Ansichten. Bisheriger Name: SpielfeldTV.
 
-## Version 0.8.3
+## Version 0.8.4 – LAS-Airstrike-Kopplung
 
-Gesammeltes Update mit neuer Verwaltung, App-Symbol und Wiedergabediagnose:
+LaZerLive und **LAS ab PC-Version 1.20.0** arbeiten auf demselben Windows-PC zusammen. Die Kameraansicht reagiert automatisch auf laufende Airstrikes.
 
-- Klare Navigation links, getrennte Bereiche für Kameras, Ansichten, Bildschirme sowie Übertragung und Updates.
-- Rotes App-Symbol mit „LaZer“ oben und „Live“ darunter; automatische Anordnung der Kopfzeile.
-- Unter **Bildschirme → Wiedergabe & Diagnose → Kamerazustand / Live-Diagnose**: FPS, Datenrate, Zeit seit dem letzten neuen Anzeigebild und Wiederverbindungszähler pro geöffnetem Kameraplatz.
-- XM-Eingangs-FPS zählen empfangene Bilder; RTSP-Eingangs-FPS zählen decodierte Bilder. Anzeige-FPS werden getrennt gemessen.
-- Nach fünf Sekunden ohne Fortschritt erscheint ein Verbindungshinweis, nach 15 Sekunden wird nur die betroffene Kamera neu verbunden. Das Starten ohne erstes Bild behält 45 Sekunden Toleranz.
-- Leere, nicht zugewiesene Kameraplätze behalten ihre grüne Fläche mit dezentem Bunker-73-Logo. Zugewiesene Offline-Kameras erhalten kein Logo.
+### Einrichtung
 
-Die Stillstandserkennung prüft den Fortschritt der Wiedergabe, nicht den Bildinhalt. Wenn die Kamera neue Frames eines unveränderten Motivs liefert, wird das nicht als Transportstillstand gewertet. Diagnosezähler gelten seit Öffnen der jeweiligen Kachel und beginnen bei einem Tabwechsel neu.
+1. Beide PC-Programme aktualisieren und starten. Für diese Kopplung ist kein ESP-Firmwareupdate nötig.
+2. In LaZerLive unter **LAS** die Kopplung aktivieren. Standardadresse: `http://127.0.0.1:8787`.
+3. Unter **Sektoren pro TV** die Anzeigen zuordnen: Spielfeld 1 → Sektor 1+2, Spielfeld 2 → Sektor 3+4. Die Zuordnung lässt sich ändern.
+4. Jede gewünschte Kamera optional einem Sektor zuweisen. Bei anderen Kameras **Keine Zuordnung** lassen.
+5. Speichern und die Liveansicht starten. **Verbinden & Sektoren laden** prüft die Verbindung zum laufenden LAS.
+
+### Anzeige
+
+- Zugeordnete Kameras tragen oben ihre Sektorbezeichnung, unten den Kameranamen.
+- Bei Airstrike wachsen die zugehörigen Kameras auf dem zuständigen TV mit einem weichen Übergang in ein passendes Raster. Sie erhalten rote Rahmen und die Kopfzeile zeigt AIRSTRIKE.
+- Andere Kameras, auch Kameras ohne Sektor, bleiben als kleine Vorschauen sichtbar.
+- Mehrere gleichzeitige Strikes werden je TV zusammengefasst. Alle betroffenen Kameras passen gemeinsam auf die Anzeige.
+- Nach einem einzelnen Ende/Abbruch passt sich das Raster den verbleibenden Strikes an. Nach dem letzten Ende kehrt es zur vorherigen Ansicht zurück.
+- Laufende Player werden beim Umordnen wiederverwendet; normale Ansicht und Startansicht bleiben erhalten.
+- Bei Verlust des LAS-Status endet die Hervorhebung nach kurzer Verbindungstoleranz. Reine Patrouillenüberflüge aktivieren keine Airstrike-Kameraansicht.
+
+LaZerLive liest ausschließlich `GET /api/integration/airstrikes` auf dem eigenen PC. Kein LAS-Steuerschlüssel, keine neue Firewallfreigabe und keine Angriffs-/IR-/LED-Befehle aus LaZerLive. Beide Programme müssen auf demselben PC laufen.
 
 ## Installation und Updates
 
-**Vorhandene Installation:** Im bisherigen Update-Center nach Updates suchen oder `SpielfeldTV-Update-0.8.3.exe` herunterladen. Ein einziges Update genügt; Zwischenversionen sind nicht erforderlich. Anwendung und ältere Updatefenster vor der Installation schließen.
+Vorhandene Installation: Update-Center oder `SpielfeldTV-Update-0.8.4.exe`. Ein einziges Update genügt; Anwendung und ältere Updatefenster vor der Installation schließen. Kameraeinstellungen bleiben erhalten.
 
-**Neuer PC:** `SpielfeldTV-Setup-0.8.3.exe` enthält die VLC-Laufzeit. Kein ZIP-Entpacken erforderlich.
+Neuer PC: `SpielfeldTV-Setup-0.8.4.exe` enthält VLC. Kein ZIP-Entpacken erforderlich.
 
-Kameraeinstellungen bleiben erhalten. Repository, technische Dateinamen und Konfigurationspfad bleiben für die Kompatibilität zum bisherigen Update-Center bestehen. Die Anwendung und neue Desktopverknüpfungen heißen LaZerLive.
+Repository, technische Dateinamen und Konfigurationspfad bleiben für die Kompatibilität zum bisherigen Update-Center erhalten. Anwendung und Desktopverknüpfungen heißen LaZerLive.
 
-## Kameras und Fernseher
+## Weitere Funktionen
 
-- Kameras per ONVIF suchen; XM/DVR-IP- und RTSP-Wiedergabe.
-- Raster bis 5 × 5 mit frei zugewiesenen Kameras, mehreren Ansichten und bis zu drei Bildschirmen.
-- Große mittige Spielfeldüberschrift je Bildschirm, Kameranamen unter den Bildern.
-- Windows-Monitornamen, Startansicht und optionaler Windows-Autostart.
-- Verschlüsselter Konfigurationsexport/-import mit Kameranamen, Zugangsdaten, Ansichten und Bildschirmüberschriften.
+- ONVIF-Netzwerksuche, native XM/DVR-IP- und RTSP-Wiedergabe.
+- Frei belegbare Raster bis 5 × 5, mehrere Ansichten, Bildschirmnamen und Startansichten.
+- Live-Diagnose mit FPS, Datenrate, Standbild-Fortschritt und Wiederverbindungszähler.
+- Große Spielfeldüberschriften, Kameranamen, dezentes Bunker-73-Logo ausschließlich auf nicht belegten Plätzen.
+- Verschlüsselter Konfigurationsexport/-import mit Kamerazugängen, Rastern, Bildschirmüberschriften und LAS-Zuordnung.
 
-Unter **Übertragen** lässt sich die Konfiguration exportieren und am Hallen-PC importieren. Dort die Monitore neu zuordnen. Das Exportpasswort wird separat benötigt; vor dem Import wird die bisherige lokale Konfiguration gesichert.
+Unter **Übertragen** lässt sich die Konfiguration exportieren und auf dem Hallen-PC importieren. Dort Monitore zuordnen. Das Exportpasswort wird separat benötigt; vor dem Import wird die bisherige lokale Konfiguration gesichert.
 
 ## TV-Bedienung
 
-- Doppelklick: Einzelbild / Raster.
-- Rechtsklick: Ansichten, Vollbild oder schließen.
-- Bild auf / Bild ab oder Strg+Tab: Ansicht wechseln.
-- F11: Vollbild / Fenster. Esc: zurück oder schließen.
+Doppelklick: Einzelbild/Raster außerhalb eines Airstrikes. Rechtsklick: Ansichten, Vollbild oder schließen. Bild auf/ab oder Strg+Tab: Ansicht wechseln. F11: Vollbild/Fenster. Esc: zurück oder schließen.
 
 ## Bauen und Prüfen
 
 `./Build.ps1` erstellt Anwendung und Update-Installer. `./Build.ps1 -FullSetup` verwendet die offizielle VLC-3.0.24-Laufzeit mit SHA-256-Prüfung. Der manuelle GitHub-Workflow liefert Build-Artefakte und hat keine Schreibrechte; Releases werden separat veröffentlicht.
 
-Lokal geprüft: Konfigurationsexport/-import, Protokoll- und UI-Regressionen, Kopfzeile mit größerer Schrift, FPS-/Datenratenmessung und Wiederverbindung mit einem lokalen H.264-Teststream. Reale Leistung hängt von Kamera, Netzwerk und PC ab; Hallenbetrieb vor Ort prüfen.
+Lokal geprüft: echtes LAS-1.20.0-HTTP-Statusinterface mit synthetischen Stationen → LaZerLive-Poller → Zuschauerfenster; mehrere Strikes, TV-Sektoren, Abbruch, Verbindungsverlust, optionale Zuordnung und Rückkehr. Sechs lokale H.264-Streams liefen während der animierten Übergänge mit ca. 20 angezeigten FPS und unveränderten Player-/Fensterhandles weiter. Diese lokalen Testwerte sind keine Leistungszusage für andere Hardware. Reale Kameras und beide Fernseher vor Ort prüfen.
 
 ## Datenschutz und Lizenzen
 
