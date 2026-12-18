@@ -2,6 +2,10 @@
 
 Windows-Anwendung für lokale IP-Kameras auf bis zu drei Bildschirmen mit frei belegbaren Rastern und Ansichten. Bisheriger Name: SpielfeldTV.
 
+## Version 0.8.7 – Modernisierte Oberfläche und randfüllende Kamerabilder
+
+Bestehende Bedienung mit moderneren Farben, Schrift und abgerundeten Elementen. TV-Bilder füllen ihre Kacheln proportional durch mittigen Beschnitt; in den Wiedergabeeinstellungen abschaltbar. Vorhandene Kamera-, Bildschirm- und Sektorzuordnungen bleiben erhalten.
+
 ## Version 0.8.6 – Dauerhafte Kamera-Sektor-Auswahl
 
 Jede Kamera besitzt jetzt ein eigenständiges Auswahlfeld. Zuordnungen bleiben beim Wechsel zu anderen Kameras und Tabs erhalten. 20 Kameras wurden nacheinander zugeordnet, gespeichert und erneut geöffnet; auch das Zurücksetzen nur einer Kamera auf Keine Zuordnung ist geprüft. LAS bleibt kompatibel ab 1.20.0.
@@ -61,5 +65,3 @@ Lokal geprüft: echtes LAS-1.20.0-HTTP-Statusinterface mit synthetischen Station
 Keine echten Kameradaten, Passwörter, Konfigurationsexporte oder Aufnahmen in dieses öffentliche Repository laden. Konfigurationen bleiben unter `%LOCALAPPDATA%\SpielfeldTV\settings.dat` für das Windows-Konto geschützt gespeichert. Das Update-Center überträgt keine Kamerakonfiguration. Die Software zeichnet nicht auf.
 
 Quellcode: MIT. Logo-Rechte: siehe BRANDING.txt. VLC unter seinen eigenen Lizenzbedingungen; Lizenztexte und Plugins sind im Komplett-Setup enthalten.
-
-

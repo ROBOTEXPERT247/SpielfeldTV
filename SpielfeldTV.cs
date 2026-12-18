@@ -56,6 +56,7 @@ public class Settings {
  public int Cache = 400;
  public bool Hardware = true;
  public bool Multicam = true;
+ public bool FillVideo = true;
  public static Settings Defaults() {
   var s = new Settings(); var screens = Screen.AllScreens;
   for(int i=0;i<3;i++) s.Pages.Add(new ViewPage { Name="TV " + (i+1), Rows=2, Columns=i==2?2:4, Screen=screens[Math.Min(i,screens.Length-1)].DeviceName });
@@ -74,16 +75,16 @@ public static class Store {
 }
 public static class UI {
  public static readonly Icon AppIcon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
- public static Color Bg=Color.FromArgb(16,21,20), Card=Color.FromArgb(26,33,30), Ink=Color.FromArgb(230,236,229), Accent=Color.FromArgb(161,184,130);
+ public static Color Bg=Color.FromArgb(17,19,25), Card=Color.FromArgb(25,28,36), Ink=Color.FromArgb(237,240,246), Accent=Color.FromArgb(238,68,83), Muted=Color.FromArgb(156,166,184), Selected=Color.FromArgb(43,48,61);
  public static void Style(Form f) { f.Icon=AppIcon;f.ShowIcon=true;f.BackColor=Bg; f.ForeColor=Ink; f.Font=new Font("Segoe UI",10); f.StartPosition=FormStartPosition.CenterScreen; f.AutoScaleMode=AutoScaleMode.Dpi; }
- public static Button Button(string text, EventHandler click) { var b=new Button {Text=text,AutoSize=true,Height=36,Padding=new Padding(10,4,10,4),FlatStyle=FlatStyle.Flat,BackColor=Card,ForeColor=Ink,Margin=new Padding(4)}; b.FlatAppearance.BorderColor=Color.FromArgb(61,73,62);b.FlatAppearance.MouseOverBackColor=Color.FromArgb(44,56,43);b.Cursor=Cursors.Hand; b.Click+=click; return b; }
+ public static Button Button(string text, EventHandler click) { var b=new ModernButton {Text=text,AutoSize=true,Height=40,Padding=new Padding(15,8,15,8),FlatStyle=FlatStyle.Flat,BackColor=Card,ForeColor=Ink,Margin=new Padding(4)}; b.FlatAppearance.BorderSize=0;b.FlatAppearance.MouseOverBackColor=Selected;b.Cursor=Cursors.Hand; b.Click+=click; return b; }
  public static Label Label(string text) { return new Label {Text=text,UseMnemonic=false,AutoSize=true,ForeColor=Ink,Margin=new Padding(5,10,5,5)}; }
  public static FlowLayoutPanel Bar() { return new FlowLayoutPanel {Dock=DockStyle.Top,AutoSize=true,Padding=new Padding(8),BackColor=Card,WrapContents=true}; }
- public static FlowLayoutPanel Section(string title,string subtitle){var section=new FlowLayoutPanel{Width=820,AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,MinimumSize=new Size(700,0),MaximumSize=new Size(900,0),FlowDirection=FlowDirection.TopDown,WrapContents=false,Padding=new Padding(20),Margin=new Padding(0,0,0,16),BackColor=Card};section.Controls.Add(new Label{Text=title,UseMnemonic=false,AutoSize=true,Font=new Font("Segoe UI Semibold",13,FontStyle.Bold),ForeColor=Ink,Margin=new Padding(4,0,4,8)});section.Controls.Add(new Label{Text=subtitle,AutoSize=true,MaximumSize=new Size(730,0),ForeColor=Color.FromArgb(156,171,151),Margin=new Padding(4,0,4,16)});return section;}
- public static void PolishInputs(Control root){foreach(Control c in root.Controls){if(c is TextBox||c is NumericUpDown||c is ComboBox){c.BackColor=Color.FromArgb(35,43,37);c.ForeColor=Ink;}if(c is TextBox)((TextBox)c).BorderStyle=BorderStyle.FixedSingle;if(c is ComboBox)((ComboBox)c).FlatStyle=FlatStyle.Flat;PolishInputs(c);}}
- public static ComboBox Combo() { return new ComboBox {DropDownStyle=ComboBoxStyle.DropDownList,Width=220,Margin=new Padding(5),Height=28}; }
+ public static FlowLayoutPanel Section(string title,string subtitle){var section=new ModernFlowPanel{Width=820,AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,MinimumSize=new Size(700,0),MaximumSize=new Size(900,0),FlowDirection=FlowDirection.TopDown,WrapContents=false,Padding=new Padding(24),Margin=new Padding(0,0,0,20),BackColor=Card};section.Controls.Add(new Label{Text=title,UseMnemonic=false,AutoSize=true,Font=new Font("Segoe UI Semibold",13,FontStyle.Bold),ForeColor=Ink,Margin=new Padding(4,0,4,8)});section.Controls.Add(new Label{Text=subtitle,AutoSize=true,MaximumSize=new Size(730,0),ForeColor=Muted,Margin=new Padding(4,0,4,16)});return section;}
+ public static void PolishInputs(Control root){foreach(Control c in root.Controls){if(c is TextBox||c is NumericUpDown||c is ComboBox){c.BackColor=Color.FromArgb(37,42,53);c.ForeColor=Ink;}if(c is TextBox){((TextBox)c).BorderStyle=BorderStyle.FixedSingle;ModernVisuals.Round(c,7);}if(c is NumericUpDown)ModernVisuals.Round(c,7);if(c is CheckBox){var check=(CheckBox)c;check.FlatStyle=FlatStyle.Flat;check.FlatAppearance.CheckedBackColor=Accent;check.FlatAppearance.BorderColor=Selected;}if(c is ComboBox)((ComboBox)c).FlatStyle=FlatStyle.Flat;PolishInputs(c);}}
+ public static ComboBox Combo() { return new ModernComboBox {DropDownStyle=ComboBoxStyle.DropDownList,Width=220,Margin=new Padding(5),Height=28}; }
  public static void Error(Exception ex) { MessageBox.Show(ex.Message,"LaZerLive",MessageBoxButtons.OK,MessageBoxIcon.Warning); }
- public static DataGridView Grid() { var g=new DataGridView {Dock=DockStyle.Fill,ReadOnly=true,AllowUserToAddRows=false,AllowUserToDeleteRows=false,AutoGenerateColumns=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,MultiSelect=false,BackgroundColor=Bg,BorderStyle=BorderStyle.None,RowHeadersVisible=false,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,EnableHeadersVisualStyles=false,ColumnHeadersHeight=40,ColumnHeadersHeightSizeMode=DataGridViewColumnHeadersHeightSizeMode.DisableResizing}; g.DefaultCellStyle.BackColor=Card; g.DefaultCellStyle.ForeColor=Ink; g.DefaultCellStyle.SelectionBackColor=Color.FromArgb(53,70,48); g.DefaultCellStyle.SelectionForeColor=Color.White; g.ColumnHeadersDefaultCellStyle.BackColor=Bg; g.ColumnHeadersDefaultCellStyle.ForeColor=Ink; g.GridColor=Color.FromArgb(43,51,44);g.CellBorderStyle=DataGridViewCellBorderStyle.SingleHorizontal;g.ColumnHeadersBorderStyle=DataGridViewHeaderBorderStyle.None;g.RowTemplate.Height=44;g.DefaultCellStyle.Padding=new Padding(10,0,6,0);g.ColumnHeadersDefaultCellStyle.Padding=new Padding(10,0,6,0); return g; }
+ public static DataGridView Grid() { var g=new DataGridView {Dock=DockStyle.Fill,ReadOnly=true,AllowUserToAddRows=false,AllowUserToDeleteRows=false,AutoGenerateColumns=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,MultiSelect=false,BackgroundColor=Bg,BorderStyle=BorderStyle.None,RowHeadersVisible=false,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,EnableHeadersVisualStyles=false,ColumnHeadersHeight=40,ColumnHeadersHeightSizeMode=DataGridViewColumnHeadersHeightSizeMode.DisableResizing}; g.DefaultCellStyle.BackColor=Card; g.DefaultCellStyle.ForeColor=Ink; g.DefaultCellStyle.SelectionBackColor=Selected; g.DefaultCellStyle.SelectionForeColor=Color.White; g.ColumnHeadersDefaultCellStyle.BackColor=Bg; g.ColumnHeadersDefaultCellStyle.ForeColor=Muted; g.GridColor=Color.FromArgb(39,44,55);g.CellBorderStyle=DataGridViewCellBorderStyle.SingleHorizontal;g.ColumnHeadersBorderStyle=DataGridViewHeaderBorderStyle.None;g.RowTemplate.Height=50;g.DefaultCellStyle.Padding=new Padding(10,0,6,0);g.ColumnHeadersDefaultCellStyle.Padding=new Padding(10,0,6,0); return g; }
 }
 public class Found {
  public string Host, Kind, Name;
@@ -264,6 +265,8 @@ public static class Vlc {
  [DllImport("libvlc.dll",CallingConvention=CallingConvention.Cdecl)] public static extern void libvlc_media_player_release(IntPtr p);
  [DllImport("libvlc.dll",CallingConvention=CallingConvention.Cdecl)] public static extern int libvlc_media_player_get_state(IntPtr p);
  [DllImport("libvlc.dll",CallingConvention=CallingConvention.Cdecl)] public static extern void libvlc_audio_set_mute(IntPtr p,int mute);
+ [DllImport("libvlc.dll",CallingConvention=CallingConvention.Cdecl)] public static extern void libvlc_video_set_crop_geometry(IntPtr player,byte[] geometry);
+ [DllImport("libvlc.dll",CallingConvention=CallingConvention.Cdecl)] public static extern void libvlc_video_set_scale(IntPtr player,float scale);
  [DllImport("libvlc.dll",CallingConvention=CallingConvention.Cdecl)] public static extern void libvlc_video_set_mouse_input(IntPtr p,uint on);
  [DllImport("libvlc.dll",CallingConvention=CallingConvention.Cdecl)] public static extern void libvlc_video_set_key_input(IntPtr p,uint on);
  public static byte[] Utf(string s) { return Encoding.UTF8.GetBytes(s+"\0"); }
@@ -322,13 +325,15 @@ public class PlaybackHealth {
   return null;
  }
 }
-public partial class VideoTile : Panel {
+public partial class VideoTile : ModernPanel {
  BrandStandby standby=new BrandStandby();bool audienceIdle,idleInitialized;
  Panel surface=new Panel {Dock=DockStyle.Fill,BackColor=Color.Black}; Label title=new Label {Dock=DockStyle.Top,Height=29,TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(8,0,0,0)};
  Label state=new Label {Dock=DockStyle.Bottom,Height=25,TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(8,0,0,0),ForeColor=Color.Silver};
  Label message=new Label {Dock=DockStyle.Fill,TextAlign=ContentAlignment.MiddleCenter,ForeColor=Color.Gray};
  static readonly SemaphoreSlim startGate=new SemaphoreSlim(2);
  System.Windows.Forms.Timer timer=new System.Windows.Forms.Timer {Interval=1000}; IntPtr player,activeMedia; Camera camera; Settings settings; bool demo,closing,retiring,starting,native,audience; DateTime since,retry; int failures,reconnects; PlaybackHealth health;RawCameraSource raw;long previousInput,previousFrames;int previousDisplayed;DateTime inputRateAt;double inputRate,inputFps,displayFps;
+ string appliedCrop="";bool videoCropReady;
+ public void UpdateVideoFill(bool force=false){if(!audience||player==IntPtr.Zero||surface.ClientSize.Width<4||surface.ClientSize.Height<4)return;string crop=settings.FillVideo?surface.ClientSize.Width+":"+surface.ClientSize.Height:"";if(!force&&crop==appliedCrop)return;Vlc.libvlc_video_set_scale(player,0);Vlc.libvlc_video_set_crop_geometry(player,Vlc.Utf(crop));appliedCrop=crop;}
  public bool HasCamera {get{return camera!=null;}}
  public int DisplayedFrames {get {Vlc.Stats stats;return activeMedia!=IntPtr.Zero && Vlc.libvlc_media_get_stats(activeMedia,out stats)?stats.Displayed:0;}}
  Queue<string> history=new Queue<string>();int loggedState=-1;DateTime logAt=DateTime.MinValue;
@@ -340,15 +345,15 @@ public partial class VideoTile : Panel {
   camera=c;settings=s;demo=isDemo;audience=customerView;Dock=DockStyle.Fill;Margin=new Padding(3);BackColor=UI.Card;
   title.Text=c==null?"Platz "+position+" · nicht belegt":c.Name;title.ForeColor=UI.Ink;
   surface.Controls.Add(message);Controls.Add(surface);Controls.Add(state);Controls.Add(title);
-  if(audience){Margin=new Padding(2);Padding=new Padding(1);BackColor=Color.FromArgb(51,63,44);state.Visible=false;title.Dock=DockStyle.Bottom;title.Height=40;title.Padding=new Padding(13,0,12,0);title.Font=new Font("Segoe UI",12,FontStyle.Regular);title.BackColor=Color.FromArgb(19,27,20);title.ForeColor=Color.FromArgb(230,235,219);title.AutoEllipsis=true;title.UseMnemonic=false;message.Font=new Font("Segoe UI",11);message.ForeColor=Color.FromArgb(150,159,172);if(c==null&&!demo){title.Visible=false;message.Visible=false;}if(c==null&&demo)title.Text="Kamera "+position;}
+  if(audience){Margin=new Padding(6);Padding=Padding.Empty;BackColor=BrandStandby.Green;state.Visible=false;title.Dock=DockStyle.Bottom;title.Height=44;title.Padding=new Padding(13,0,12,0);title.Font=new Font("Segoe UI",12,FontStyle.Regular);title.BackColor=BrandStandby.Green;title.ForeColor=Color.FromArgb(230,235,219);title.AutoEllipsis=true;title.UseMnemonic=false;message.Font=new Font("Segoe UI",11);message.ForeColor=Color.FromArgb(150,159,172);if(c==null&&!demo){title.Visible=false;message.Visible=false;}if(c==null&&demo)title.Text="Kamera "+position;}
   if(audience){Controls.Add(standby);SetAudienceIdle(c==null);InitSectorCaption();}
   title.DoubleClick+=Focus;surface.DoubleClick+=Focus;message.DoubleClick+=Focus;
-  timer.Tick+=(a,b)=>Tick();
+  surface.SizeChanged+=(a,b)=>UpdateVideoFill();timer.Tick+=(a,b)=>Tick();
   HandleCreated+=(a,b)=>{if(c!=null || demo) { retry=DateTime.UtcNow.AddMilliseconds(position*120);timer.Start();}else {message.Text=audience?"":"Kamera in der Verwaltung zuweisen";state.Text="Frei";}};
   Disposed+=(a,b)=>{closing=true;timer.Stop();timer.Dispose();Retire();};
  }
  public void AttachViewerMenu(ContextMenuStrip menu){ContextMenuStrip=surface.ContextMenuStrip=title.ContextMenuStrip=message.ContextMenuStrip=standby.ContextMenuStrip=menu;}
- void SetAudienceIdle(bool idle){if(!audience||(idleInitialized&&audienceIdle==idle))return;idleInitialized=true;audienceIdle=idle;SuspendLayout();if(idle){Padding=Padding.Empty;BackColor=BrandStandby.Green;title.Visible=false;surface.Visible=false;standby.Visible=true;standby.BringToFront();}else{Padding=new Padding(1);BackColor=Color.FromArgb(51,63,44);standby.Visible=false;title.Visible=camera!=null||demo;surface.Visible=true;if(!demo)message.Visible=false;}ResumeLayout();Invalidate();}
+ void SetAudienceIdle(bool idle){if(!audience||(idleInitialized&&audienceIdle==idle))return;idleInitialized=true;audienceIdle=idle;SuspendLayout();if(idle){ModernVisuals.Round(this,0);Padding=Padding.Empty;BackColor=BrandStandby.Green;title.Visible=false;surface.Visible=false;standby.Visible=true;standby.BringToFront();}else{ModernVisuals.Round(this,14);Padding=Padding.Empty;BackColor=BrandStandby.Green;standby.Visible=false;title.Visible=camera!=null||demo;surface.Visible=true;if(!demo)message.Visible=false;}ResumeLayout();Invalidate();}
  void Focus(object s,EventArgs e) {if(audience&&(audienceIdle||(camera==null&&!demo)))return;if(FocusRequested!=null)FocusRequested(this,EventArgs.Empty);}
  async void Retire() {
   if(raw!=null){raw.Dispose();raw=null;}
@@ -371,7 +376,7 @@ public partial class VideoTile : Panel {
    await startGate.WaitAsync();
    try{createdPlayer=await Task.Run(()=>{IntPtr pending=IntPtr.Zero;try{if(Volatile.Read(ref closing))throw new OperationCanceledException();pending=Vlc.libvlc_media_player_new_from_media(pendingMedia);if(pending==IntPtr.Zero)throw new Exception("Videoplayer konnte nicht angelegt werden.");Vlc.libvlc_media_player_set_hwnd(pending,outputHandle);Vlc.libvlc_video_set_mouse_input(pending,0);Vlc.libvlc_video_set_key_input(pending,0);Vlc.libvlc_audio_set_mute(pending,1);if(Volatile.Read(ref closing))throw new OperationCanceledException();if(Vlc.libvlc_media_player_play(pending)!=0)throw new Exception("Videoplayer konnte nicht gestartet werden.");return pending;}catch{if(pending!=IntPtr.Zero){Vlc.libvlc_media_player_stop(pending);Vlc.libvlc_media_player_release(pending);}throw;}});}finally{startGate.Release();}
    if(closing){await Task.Run(()=>{Vlc.libvlc_media_player_stop(createdPlayer);Vlc.libvlc_media_player_release(createdPlayer);});return;}
-   player=createdPlayer;activeMedia=media;media=IntPtr.Zero;since=DateTime.UtcNow;previousInput=previousFrames=0;previousDisplayed=0;inputRate=inputFps=displayFps=0;inputRateAt=since;health=new PlaybackHealth(since);loggedState=-1;Log("Wiedergabe starten");
+   player=createdPlayer;activeMedia=media;media=IntPtr.Zero;since=DateTime.UtcNow;previousInput=previousFrames=0;previousDisplayed=0;inputRate=inputFps=displayFps=0;inputRateAt=since;health=new PlaybackHealth(since);appliedCrop="";videoCropReady=false;UpdateVideoFill(true);loggedState=-1;Log("Wiedergabe starten");
   } catch(Exception ex) {if(!closing)Fail(native?ex.Message:"Video konnte nicht gestartet werden");} finally {starting=false;if(media!=IntPtr.Zero)Vlc.libvlc_media_release(media);}
  }
  void Fail() {Fail("Video konnte nicht gestartet werden");}
@@ -383,6 +388,7 @@ public partial class VideoTile : Panel {
   int current=Vlc.libvlc_media_player_get_state(player),frames=DisplayedFrames;var now=DateTime.UtcNow;
   if(current!=loggedState||(now-logAt).TotalSeconds>=5){Vlc.Stats stats;bool available=Vlc.libvlc_media_get_stats(activeMedia,out stats);Log("VLC="+current+" (0=Start,1=Öffnen,2=Puffern,3=Spielt,4=Pause,5=Gestoppt,6=Ende,7=Fehler)"+(available?"; Bytes="+stats.Read+"; decodiert="+stats.DecodedVideo+"; angezeigt="+stats.Displayed+"; verworfen="+stats.Lost:"; keine Videostatistik"));loggedState=current;logAt=now;}
   if((now-inputRateAt).TotalSeconds>=2){Vlc.Stats measured;bool available=Vlc.libvlc_media_get_stats(activeMedia,out measured);long count=raw!=null?raw.Received:available?Math.Max((long)(uint)measured.Read,(long)(uint)measured.DemuxRead):previousInput;long totalFrames=raw!=null?raw.Frames:available?measured.DecodedVideo:previousFrames;double elapsed=(now-inputRateAt).TotalSeconds;inputRate=Math.Max(0,count-previousInput)/elapsed;inputFps=Math.Max(0,totalFrames-previousFrames)/elapsed;displayFps=Math.Max(0,frames-previousDisplayed)/elapsed;previousFrames=totalFrames;previousDisplayed=frames;previousInput=count;inputRateAt=now;}string reason=health.Observe(current,frames,now);if(reason!=null){Fail(reason);return;}
+  if(health.HadVideo&&!videoCropReady){UpdateVideoFill(true);videoCropReady=true;}
   bool stalledVideo=health.HadVideo&&(now-health.LastVideo).TotalSeconds>=5;
   if(stalledVideo){message.Text="Verbindung wird hergestellt …";message.Visible=true;message.BringToFront();}else if(health.HadVideo)message.Visible=false;
   if(current==3){double stalled=(now-health.LastVideo).TotalSeconds;state.Text=!health.HadVideo?"Warte auf Video …":stalled>3?"Bild stockt · seit "+(int)stalled+" s keine neuen Bilder":"Live · Ton aus · "+(native?"XM · Eingang "+inputFps.ToString("0.0")+" / Anzeige "+displayFps.ToString("0.0")+" FPS":camera.Tcp?"TCP":"UDP");state.ForeColor=stalled>3?Color.SandyBrown:UI.Accent;if((now-since).TotalSeconds>45&&stalled<3)failures=0;}
@@ -415,10 +421,10 @@ public class PreviewForm : Form {
  void Restart(){foreach(Control child in area.Controls.Cast<Control>().ToArray())child.Dispose();options.Hardware=!software.Checked;camera.Tcp=tcp.Checked;area.Controls.Add(new VideoTile(camera,options,false,1));}
 }
 public partial class DisplayForm : Form {
- Settings settings;bool demo;TableLayoutPanel table;List<VideoTile> tiles=new List<VideoTile>();VideoTile focused;Dictionary<VideoTile,TableLayoutPanelCellPosition> positions=new Dictionary<VideoTile,TableLayoutPanelCellPosition>();List<ViewPage> pages;string screenName;int pageIndex;Panel canvas=new Panel{Dock=DockStyle.Fill,BackColor=BrandStandby.Green,Padding=new Padding(5)};ContextMenuStrip menu=new ContextMenuStrip();
+ Settings settings;bool demo;TableLayoutPanel table;List<VideoTile> tiles=new List<VideoTile>();VideoTile focused;Dictionary<VideoTile,TableLayoutPanelCellPosition> positions=new Dictionary<VideoTile,TableLayoutPanelCellPosition>();List<ViewPage> pages;string screenName;int pageIndex;Panel canvas=new Panel{Dock=DockStyle.Fill,BackColor=BrandStandby.Green,Padding=new Padding(12)};ContextMenuStrip menu=new ContextMenuStrip();
  public IEnumerable<CameraStatus> CameraStatuses(){return (airstrikeMode?lasTiles:tiles).Where(t=>t.HasCamera).Select(t=>t.StatusSnapshot(ViewerTitles.Get(settings,screenName)+" / "+pages[pageIndex].Name)).ToArray();}
  public string Diagnostics(){return String.Join("\r\n\r\n",(airstrikeMode?lasTiles:tiles).Where(t=>t.HasCamera).Select(t=>t.Diagnostic()));}
- public DisplayForm(Settings s,Screen screen,List<ViewPage> views,bool isDemo){settings=s;demo=isDemo;pages=views;screenName=screen.DeviceName;Text="LaZerLive · "+screen.DeviceName;UI.Style(this);BackColor=BrandStandby.Green;FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;Bounds=screen.Bounds;KeyPreview=true;Controls.Add(canvas);var heading=new Label{Text=ViewerTitles.Get(s,screenName).ToUpperInvariant(),Dock=DockStyle.Top,Height=90,Padding=new Padding(18,0,18,0),TextAlign=ContentAlignment.MiddleCenter,AutoEllipsis=true,UseMnemonic=false,ForeColor=Color.FromArgb(230,235,219),BackColor=Color.FromArgb(19,27,20),Font=new Font("Consolas",30,FontStyle.Bold),AccessibleName="Spielfeld-Überschrift"};heading.Paint+=(a,b)=>{using(var pen=new Pen(Color.FromArgb(104,119,80),2))b.Graphics.DrawLine(pen,0,heading.Height-1,heading.Width,heading.Height-1);};Controls.Add(heading);ContextMenuStrip=menu;canvas.ContextMenuStrip=menu;menu.Opening+=(a,b)=>{BuildMenu();b.Cancel=false;};int saved=pages.FindIndex(p=>settings.ActivePages.Contains(screenName+"|"+p.Name));pageIndex=Math.Max(0,saved);Shown+=(a,b)=>LoadPage();FormClosed+=(a,b)=>{ClearTiles();menu.Dispose();};KeyDown+=(a,b)=>{if(b.KeyCode==Keys.Escape){if(focused!=null)FocusTile(focused);else Close();b.Handled=true;}else if(b.KeyCode==Keys.F11){ToggleFull();b.Handled=true;}else if(b.KeyCode==Keys.PageDown||(b.Control&&b.KeyCode==Keys.Tab)){SelectView((pageIndex+(b.Shift?-1:1)+pages.Count)%pages.Count);b.SuppressKeyPress=true;}else if(b.KeyCode==Keys.PageUp){SelectView((pageIndex-1+pages.Count)%pages.Count);b.SuppressKeyPress=true;}};}
+ public DisplayForm(Settings s,Screen screen,List<ViewPage> views,bool isDemo){settings=s;demo=isDemo;pages=views;screenName=screen.DeviceName;Text="LaZerLive · "+screen.DeviceName;UI.Style(this);BackColor=BrandStandby.Green;FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;Bounds=screen.Bounds;KeyPreview=true;Controls.Add(canvas);var heading=new Label{Text=ViewerTitles.Get(s,screenName).ToUpperInvariant(),Dock=DockStyle.Top,Height=106,Padding=new Padding(24,0,24,0),TextAlign=ContentAlignment.MiddleCenter,AutoEllipsis=true,UseMnemonic=false,ForeColor=Color.FromArgb(230,235,219),BackColor=BrandStandby.Green,Font=new Font("Segoe UI Semibold",30,FontStyle.Bold),AccessibleName="Spielfeld-Überschrift"};Controls.Add(heading);ContextMenuStrip=menu;canvas.ContextMenuStrip=menu;menu.Opening+=(a,b)=>{BuildMenu();b.Cancel=false;};int saved=pages.FindIndex(p=>settings.ActivePages.Contains(screenName+"|"+p.Name));pageIndex=Math.Max(0,saved);Shown+=(a,b)=>LoadPage();FormClosed+=(a,b)=>{ClearTiles();menu.Dispose();};KeyDown+=(a,b)=>{if(b.KeyCode==Keys.Escape){if(focused!=null)FocusTile(focused);else Close();b.Handled=true;}else if(b.KeyCode==Keys.F11){ToggleFull();b.Handled=true;}else if(b.KeyCode==Keys.PageDown||(b.Control&&b.KeyCode==Keys.Tab)){SelectView((pageIndex+(b.Shift?-1:1)+pages.Count)%pages.Count);b.SuppressKeyPress=true;}else if(b.KeyCode==Keys.PageUp){SelectView((pageIndex-1+pages.Count)%pages.Count);b.SuppressKeyPress=true;}};}
  void BuildMenu(){foreach(ToolStripItem item in menu.Items.Cast<ToolStripItem>().ToArray())item.Dispose();menu.Items.Clear();if(pages.Count>1){var views=new ToolStripMenuItem("Ansicht wechseln");for(int i=0;i<pages.Count;i++){int index=i;var item=new ToolStripMenuItem(pages[i].Name){Checked=i==pageIndex};item.Click+=(a,b)=>SelectView(index);views.DropDownItems.Add(item);}menu.Items.Add(views);menu.Items.Add(new ToolStripSeparator());}var raster=new ToolStripMenuItem("Zur Rasteransicht"){Enabled=focused!=null};raster.Click+=(a,b)=>{if(focused!=null)FocusTile(focused);};menu.Items.Add(raster);menu.Items.Add("Vollbild / Fenster  ·  F11",null,(a,b)=>ToggleFull());menu.Items.Add("Zuschaueranzeige schließen",null,(a,b)=>Close());}
  public void SelectView(int index){if(index<0||index>=pages.Count)return;if(airstrikeMode)FinishLasReturn();pageIndex=index;LoadPage();}
  void ToggleFull(){if(FormBorderStyle==FormBorderStyle.None){FormBorderStyle=FormBorderStyle.Sizable;Bounds=Screen.FromControl(this).WorkingArea;}else{FormBorderStyle=FormBorderStyle.None;Bounds=Screen.FromControl(this).Bounds;}}
@@ -432,8 +438,8 @@ public partial class MainForm : Form {
  public MainForm(Settings s) {
   settings=s;DisplayConfigNames.Resolve(settings);ViewerTitles.Ensure(settings);Text="LaZerLive · Verwaltung";Size=new Size(1240,830);MinimumSize=new Size(1050,690);UI.Style(this);
   var header=new TableLayoutPanel{Dock=DockStyle.Top,AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,BackColor=UI.Bg,Padding=new Padding(24,15,24,15),ColumnCount=2,RowCount=1};header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));header.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-  var branding=new FlowLayoutPanel{AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,FlowDirection=FlowDirection.TopDown,WrapContents=false,Margin=Padding.Empty,Padding=Padding.Empty};var brand=new Label{Text="LaZerLive",Font=new Font("Segoe UI Semibold",24,FontStyle.Bold),ForeColor=UI.Ink,AutoSize=true,Margin=Padding.Empty};var strap=new Label{Text="LIVEANSICHT · VERWALTUNG",Font=new Font("Segoe UI",9),ForeColor=Color.FromArgb(145,161,142),AutoSize=true,Margin=new Padding(2,4,0,0)};branding.Controls.Add(brand);branding.Controls.Add(strap);header.Controls.Add(branding,0,0);
-  var actions=UI.Bar();actions.Dock=DockStyle.None;actions.Anchor=AnchorStyles.Right;actions.BackColor=UI.Bg;actions.Padding=new Padding(0,4,0,0);actions.Margin=Padding.Empty;actions.WrapContents=false;var start=UI.Button("Liveansicht starten",(a,b)=>Launch(false));start.BackColor=Color.FromArgb(104,130,78);start.ForeColor=Color.White;actions.Controls.Add(start);actions.Controls.Add(UI.Button("Speichern",(a,b)=>Save()));header.Controls.Add(actions,1,0);
+  var branding=new FlowLayoutPanel{AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,FlowDirection=FlowDirection.TopDown,WrapContents=false,Margin=Padding.Empty,Padding=Padding.Empty};var brand=new Label{Text="LaZerLive",Font=new Font("Segoe UI Semibold",24,FontStyle.Bold),ForeColor=UI.Ink,AutoSize=true,Margin=Padding.Empty};var strap=new Label{Text="Live-Ansicht & Verwaltung",Font=new Font("Segoe UI",9),ForeColor=UI.Muted,AutoSize=true,Margin=new Padding(2,4,0,0)};branding.Controls.Add(brand);branding.Controls.Add(strap);header.Controls.Add(branding,0,0);
+  var actions=UI.Bar();actions.Dock=DockStyle.None;actions.Anchor=AnchorStyles.Right;actions.BackColor=UI.Bg;actions.Padding=new Padding(0,4,0,0);actions.Margin=Padding.Empty;actions.WrapContents=false;var start=UI.Button("Liveansicht starten",(a,b)=>Launch(false));start.BackColor=UI.Accent;start.ForeColor=Color.White;actions.Controls.Add(start);actions.Controls.Add(UI.Button("Speichern",(a,b)=>Save()));header.Controls.Add(actions,1,0);
   var tab=new TabControl {Dock=DockStyle.Fill};var ct=new TabPage("Kameras");var lt=new TabPage("Ansichten");var st=new TabPage("Bildschirme & Wiedergabe");foreach(var t in new[]{ct,lt,st}){t.BackColor=UI.Bg;t.ForeColor=UI.Ink;t.Padding=new Padding(16);tab.TabPages.Add(t);}
   cameras.Columns.Add("name","Kamera / Spielfeld");cameras.Columns.Add("ip","IP-Adresse");cameras.Columns.Add("port","Port");cameras.Columns.Add("path","Stream-Pfad");cameras.Columns["port"].Visible=false;cameras.Columns["path"].Visible=false;cameras.CellDoubleClick+=(a,b)=>EditCamera();
   var cb=UI.Bar();cb.Controls.Add(UI.Button("Netzwerk durchsuchen",(a,b)=>Discover()));cb.Controls.Add(UI.Button("Manuell hinzufügen",(a,b)=>EditCamera(new Camera())));cb.Controls.Add(UI.Button("Kamera bearbeiten",(a,b)=>EditCamera()));cb.Controls.Add(UI.Button("Entfernen",(a,b)=>DeleteCamera()));ct.Controls.Add(cameras);ct.Controls.Add(cb);
@@ -445,7 +451,7 @@ public partial class MainForm : Form {
   pages.SelectedIndexChanged+=(a,b)=>LoadPageEditor();pageName.TextChanged+=(a,b)=>{if(!loading){CommitPage();pages.Invalidate();}};monitor.SelectedIndexChanged+=(a,b)=>{if(!loading)CommitPage();};rows.ValueChanged+=(a,b)=>ResizeGrid();cols.ValueChanged+=(a,b)=>ResizeGrid();
   pages.DrawMode=DrawMode.OwnerDrawFixed;pages.DrawItem+=(a,b)=>{if(b.Index<0)return;b.DrawBackground();TextRenderer.DrawText(b.Graphics,((ViewPage)pages.Items[b.Index]).Name,b.Font,b.Bounds,UI.Ink,TextFormatFlags.VerticalCenter|TextFormatFlags.Left);b.DrawFocusRectangle();};
   var options=new FlowLayoutPanel {Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,Padding=new Padding(8),WrapContents=false,AutoScroll=true};auto.Checked=settings.AutoOpen;hw.Checked=settings.Hardware;cache.Value=Math.Max(100,Math.Min(3000,settings.Cache));st.Controls.Add(options);
-  info.Dock=DockStyle.Bottom;info.Padding=new Padding(12);info.Height=48;info.AutoSize=false;Controls.Add(tab);Controls.Add(info);Controls.Add(header);
+  info.Dock=DockStyle.Bottom;info.Padding=new Padding(20,12,12,12);info.ForeColor=UI.Muted;info.Font=new Font("Segoe UI",9);info.Height=48;info.AutoSize=false;Controls.Add(tab);Controls.Add(info);Controls.Add(header);
   AddFeatures(tab);AddLasTab(tab);BuildNavigation(tab,header);UI.PolishInputs(this);RefreshCameras();RefreshPages(settings.Pages.FirstOrDefault());
   Shown+=(a,b)=>{if(settings.AutoOpen)Launch(false);};FormClosing+=(a,b)=>{if(!Save()){b.Cancel=true;return;}CloseDisplays();};
  }
@@ -462,7 +468,7 @@ public partial class MainForm : Form {
  void LoadPageEditor(){if(loading)return;var p=CurrentPage();if(p==null)return;loading=true;pageName.Text=p.Name;rows.Value=p.Rows;cols.Value=p.Columns;monitor.SelectedIndex=-1;foreach(Choice item in monitor.Items)if(item.Id==p.Screen)monitor.SelectedItem=item;loading=false;BuildSlots();}
  void ResizeGrid(){if(loading)return;CommitPage();BuildSlots();}
  void BuildSlots(){var p=CurrentPage();if(p==null)return;slots.SuspendLayout();foreach(Control child in slots.Controls.Cast<Control>().ToArray())child.Dispose();slots.Controls.Clear();slots.ColumnStyles.Clear();slots.RowStyles.Clear();slots.ColumnCount=p.Columns;slots.RowCount=p.Rows;for(int c=0;c<p.Columns;c++)slots.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100f/p.Columns));for(int r=0;r<p.Rows;r++)slots.RowStyles.Add(new RowStyle(SizeType.Percent,100f/p.Rows));
-  for(int i=0;i<p.Rows*p.Columns;i++){int index=i;var cell=new Panel {Dock=DockStyle.Fill,BackColor=UI.Card,Margin=new Padding(4),MinimumSize=new Size(100,70)};var label=UI.Label("Platz "+(i+1)+" · "+(i/p.Columns+1)+"/"+(i%p.Columns+1));label.Dock=DockStyle.Top;var combo=UI.Combo();combo.Dock=DockStyle.Bottom;combo.Items.Add(new Choice {Id="",Name="— frei —"});foreach(var cam in settings.Cameras)combo.Items.Add(new Choice{Id=cam.Id,Name=cam.Name});combo.SelectedIndex=0;foreach(Choice item in combo.Items)if(item.Id==p.Slots[i])combo.SelectedItem=item;combo.SelectedIndexChanged+=(a,b)=>p.Slots[index]=((Choice)combo.SelectedItem).Id;cell.Controls.Add(combo);cell.Controls.Add(label);slots.Controls.Add(cell,i%p.Columns,i/p.Columns);}
+  for(int i=0;i<p.Rows*p.Columns;i++){int index=i;var cell=new ModernPanel {Dock=DockStyle.Fill,BackColor=UI.Card,Margin=new Padding(7),MinimumSize=new Size(100,70)};var label=UI.Label("Platz "+(i+1)+" · "+(i/p.Columns+1)+"/"+(i%p.Columns+1));label.Dock=DockStyle.Top;var combo=UI.Combo();combo.Dock=DockStyle.Bottom;combo.Items.Add(new Choice {Id="",Name="— frei —"});foreach(var cam in settings.Cameras)combo.Items.Add(new Choice{Id=cam.Id,Name=cam.Name});combo.SelectedIndex=0;foreach(Choice item in combo.Items)if(item.Id==p.Slots[i])combo.SelectedItem=item;combo.SelectedIndexChanged+=(a,b)=>p.Slots[index]=((Choice)combo.SelectedItem).Id;cell.Controls.Add(combo);cell.Controls.Add(label);slots.Controls.Add(cell,i%p.Columns,i/p.Columns);}
   UI.PolishInputs(slots);slots.ResumeLayout();
  }
  bool Save(){try{CommitPage();settings.AutoOpen=auto.Checked;settings.Hardware=hw.Checked;settings.Cache=(int)cache.Value;if(lasReadSettings!=null)settings.Las=lasReadSettings();foreach(var display in displays.Where(d=>!d.IsDisposed))display.UpdateLasLabels();Store.Save(settings);info.Text="Gespeichert · "+settings.Cameras.Count+" Kameras · "+DateTime.Now.ToString("HH:mm:ss");return true;}catch(Exception ex){UI.Error(ex);return false;}}
@@ -538,25 +544,3 @@ public static class Tests {
  }catch(Exception ex){Console.Error.WriteLine(ex);return 1;}}
 }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
