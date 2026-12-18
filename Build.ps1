@@ -1,6 +1,6 @@
 ﻿param([switch]$FullSetup)
 $ErrorActionPreference='Stop'
-$version='0.8.5'
+$version='0.8.6'
 $root=$PSScriptRoot
 $build=Join-Path $root 'build'
 $stage=Join-Path $build 'payload\SpielfeldTV'

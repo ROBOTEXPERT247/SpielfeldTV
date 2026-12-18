@@ -2,9 +2,9 @@
 
 Windows-Anwendung für lokale IP-Kameras auf bis zu drei Bildschirmen mit frei belegbaren Rastern und Ansichten. Bisheriger Name: SpielfeldTV.
 
-## Version 0.8.5 – Sektorzuordnung repariert
+## Version 0.8.6 – Dauerhafte Kamera-Sektor-Auswahl
 
-Die Kamera-Sektor-Auswahl öffnet sich jetzt mit einem Klick. Sektornamen und IDs werden korrekt gebunden und gespeichert; die Auswahl wurde für Sektor 1–4 und Keine Zuordnung geprüft. LAS bleibt kompatibel ab 1.20.0.
+Jede Kamera besitzt jetzt ein eigenständiges Auswahlfeld. Zuordnungen bleiben beim Wechsel zu anderen Kameras und Tabs erhalten. 20 Kameras wurden nacheinander zugeordnet, gespeichert und erneut geöffnet; auch das Zurücksetzen nur einer Kamera auf Keine Zuordnung ist geprüft. LAS bleibt kompatibel ab 1.20.0.
 
 LaZerLive und **LAS ab PC-Version 1.20.0** arbeiten auf demselben Windows-PC zusammen. Die Kameraansicht reagiert automatisch auf laufende Airstrikes.
 
@@ -30,9 +30,9 @@ LaZerLive liest ausschließlich `GET /api/integration/airstrikes` auf dem eigene
 
 ## Installation und Updates
 
-Vorhandene Installation: Update-Center oder `SpielfeldTV-Update-0.8.5.exe`. Ein einziges Update genügt; Anwendung und ältere Updatefenster vor der Installation schließen. Kameraeinstellungen bleiben erhalten.
+Vorhandene Installation: Update-Center oder `SpielfeldTV-Update-0.8.6.exe`. Ein einziges Update genügt; Anwendung und ältere Updatefenster vor der Installation schließen. Kameraeinstellungen bleiben erhalten.
 
-Neuer PC: `SpielfeldTV-Setup-0.8.5.exe` enthält VLC. Kein ZIP-Entpacken erforderlich.
+Neuer PC: `SpielfeldTV-Setup-0.8.6.exe` enthält VLC. Kein ZIP-Entpacken erforderlich.
 
 Repository, technische Dateinamen und Konfigurationspfad bleiben für die Kompatibilität zum bisherigen Update-Center erhalten. Anwendung und Desktopverknüpfungen heißen LaZerLive.
 
@@ -61,4 +61,5 @@ Lokal geprüft: echtes LAS-1.20.0-HTTP-Statusinterface mit synthetischen Station
 Keine echten Kameradaten, Passwörter, Konfigurationsexporte oder Aufnahmen in dieses öffentliche Repository laden. Konfigurationen bleiben unter `%LOCALAPPDATA%\SpielfeldTV\settings.dat` für das Windows-Konto geschützt gespeichert. Das Update-Center überträgt keine Kamerakonfiguration. Die Software zeichnet nicht auf.
 
 Quellcode: MIT. Logo-Rechte: siehe BRANDING.txt. VLC unter seinen eigenen Lizenzbedingungen; Lizenztexte und Plugins sind im Komplett-Setup enthalten.
+
 
